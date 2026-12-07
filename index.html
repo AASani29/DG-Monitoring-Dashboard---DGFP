@@ -1,1 +1,41 @@
-<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#050812"><title>DGFP | DG Monitoring Dashboard</title><link rel="stylesheet" href="/src/style.css"></head><body><div class="shell"><header><div class="brand"><div class="mark" aria-hidden="true">DG</div><div><strong>DGFP</strong><small>Directorate General of Family Planning<br>Government of Bangladesh</small></div></div><button id="fullscreen" type="button" aria-label="Enter fullscreen">⛶ <span>Fullscreen</span></button></header><main><section class="intro"><p class="eyebrow">DIGITAL GOVERNANCE PORTAL</p><h1>DG Monitoring Dashboard</h1><p>One platform. All systems. Seamless access.</p></section><div class="toolbar"><div><h2>Digital systems</h2><p id="count" aria-live="polite"></p></div><label class="search"> <span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search digital systems…" aria-label="Search digital systems"></label></div><div id="systems" class="grid"></div><p id="empty" hidden>No matching systems. Try another search.</p><p id="notice" role="status"></p></main><footer>Directorate General of Family Planning · Bangladesh <a href="https://dgfp.gov.bd/" target="_blank" rel="noopener noreferrer">Official website ↗</a></footer></div><script type="module" src="/src/main.ts"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050812">
+<meta name="color-scheme" content="dark light">
+<title>DGFP | DG Monitoring Dashboard</title>
+<link rel="icon" type="image/png" href="/dgfp-logo.png">
+<script>
+// Apply the saved (or system) theme before first paint to avoid a flash.
+(function(){var t;try{t=localStorage.getItem('dgfp-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=t;document.querySelector('meta[name=theme-color]').content=t==='light'?'#e3eaf3':'#050812'})();
+</script>
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+<div class="shell">
+<header>
+<div class="header-left">
+<div class="brand"><img class="logo" src="/dgfp-logo.png" alt="DGFP logo" width="160" height="160"><div><strong>DGFP</strong><small>Directorate General of Family Planning<br>Government of Bangladesh</small></div></div>
+</div>
+<div class="header-right">
+<button id="fullscreen" type="button" aria-label="Enter fullscreen">⛶ <span>Fullscreen</span></button>
+<button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to light theme" title="Switch to light theme">
+<svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+<svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+</button>
+</div>
+</header>
+<main>
+<section class="intro"><p class="eyebrow">DIGITAL GOVERNANCE PORTAL</p><h1>DG Monitoring Dashboard</h1><p>One platform. All systems. Seamless access.</p></section>
+<div class="toolbar"><div><h2>Digital systems</h2><p id="count" aria-live="polite"></p></div><label class="search"> <span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search digital systems…" aria-label="Search digital systems"></label></div>
+<div id="systems" class="grid"></div>
+<p id="empty" hidden>No matching systems. Try another search.</p>
+<p id="notice" role="status"></p>
+</main>
+<footer>Directorate General of Family Planning · Bangladesh <a href="https://dgfp.gov.bd/" target="_blank" rel="noopener noreferrer">Official website ↗</a></footer>
+</div>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

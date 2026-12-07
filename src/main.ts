@@ -9,3 +9,11 @@ const full=document.querySelector<HTMLButtonElement>('#fullscreen')!;const notic
 if(!document.fullscreenEnabled)full.hidden=true;
 full.addEventListener('click',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();notice.textContent='';}catch{notice.textContent='Fullscreen is unavailable in this browser.';}});
 document.addEventListener('fullscreenchange',()=>{const active=!!document.fullscreenElement;full.setAttribute('aria-label',active?'Exit fullscreen':'Enter fullscreen');full.querySelector('span')!.textContent=active?'Exit fullscreen':'Fullscreen';});
+
+// Theme toggle: the initial theme is set by an inline script in index.html before first paint.
+type Theme='light'|'dark';
+const themeBtn=document.querySelector<HTMLButtonElement>('#theme-toggle')!;
+const themeMeta=document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')!;
+function applyTheme(t:Theme){document.documentElement.dataset.theme=t;themeMeta.content=t==='light'?'#e3eaf3':'#050812';const label=`Switch to ${t==='light'?'dark':'light'} theme`;themeBtn.setAttribute('aria-label',label);themeBtn.title=label;}
+applyTheme(document.documentElement.dataset.theme==='light'?'light':'dark');
+themeBtn.addEventListener('click',()=>{const next:Theme=document.documentElement.dataset.theme==='light'?'dark':'light';applyTheme(next);try{localStorage.setItem('dgfp-theme',next);}catch{/* storage unavailable: theme still applies for this session */}});

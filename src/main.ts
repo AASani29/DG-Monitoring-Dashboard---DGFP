@@ -14,6 +14,6 @@ document.addEventListener('fullscreenchange',()=>{const active=!!document.fullsc
 type Theme='light'|'dark';
 const themeBtn=document.querySelector<HTMLButtonElement>('#theme-toggle')!;
 const themeMeta=document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')!;
-function applyTheme(t:Theme){document.documentElement.dataset.theme=t;themeMeta.content=t==='light'?'#e3eaf3':'#050812';const label=`Switch to ${t==='light'?'dark':'light'} theme`;themeBtn.setAttribute('aria-label',label);themeBtn.title=label;}
+function applyTheme(t:Theme){document.documentElement.dataset.theme=t;themeMeta.content=t==='light'?'#cfe6da':'#050812';const label=`Switch to ${t==='light'?'dark':'light'} theme`;themeBtn.setAttribute('aria-label',label);themeBtn.title=label;}
 applyTheme(document.documentElement.dataset.theme==='light'?'light':'dark');
 themeBtn.addEventListener('click',()=>{const next:Theme=document.documentElement.dataset.theme==='light'?'dark':'light';applyTheme(next);try{localStorage.setItem('dgfp-theme',next);}catch{/* storage unavailable: theme still applies for this session */}});

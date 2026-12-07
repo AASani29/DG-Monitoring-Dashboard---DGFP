@@ -33,25 +33,25 @@
 
 :root[data-theme='light'] {
   color-scheme: light;
-  --bg: #e3eaf3;
-  --glow-1: #c9d8ef;
-  --glow-2: #c8e8dc;
+  --bg: #cfe6da;
+  --glow-1: #b8dcc9;
+  --glow-2: #c2dfe6;
   --text: #0f1b2d;
   --muted: #475569;
   --subtle: #536176;
-  --line: #c5d0de;
-  --control-bg: #ffffff;
-  --control-border: #bfcad9;
+  --line: #a9cbb9;
+  --control-bg: #e6f3ec;
+  --control-border: #a3c6b3;
   --control-text: #0f1b2d;
-  --accent: #0a7d6e;
-  --link: #0a7d6e;
+  --accent: #076152;
+  --link: #076152;
   --focus: #0f1b2d;
-  --logo-ring: #d6dee9;
-  --tile-bg: #ffffff;
-  --tile-veil: linear-gradient(180deg, #ffffff14 0%, #ffffffcc 40%, #fffffff8 100%);
+  --logo-ring: #a9cbb9;
+  --tile-bg: #e6f3ec;
+  --tile-veil: linear-gradient(180deg, #e6f3ec14 0%, #e6f3eccc 40%, #e6f3ecf8 100%);
   --tile-text: #0f1b2d;
   --tile-muted: #334155;
-  --chip-bg: #ffffffc0;
+  --chip-bg: #e6f3ecc0;
   --chip-border: #0f1b2d22;
   --launch-bg: #0f1b2d0a;
   --launch-border: #0f1b2d2e;

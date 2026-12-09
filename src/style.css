@@ -29,6 +29,11 @@
   --glow-rest: 15%;
   --glow-hover: 35%;
   --aurora-opacity: 1;
+  --chart-bg: #02061766;
+  --chart-border: #ffffff1f;
+  --chart-ring: #060b1d;
+  --tip-bg: #f5f7ff;
+  --tip-text: #0b1023;
 }
 
 :root[data-theme='light'] {
@@ -59,6 +64,11 @@
   --glow-rest: 22%;
   --glow-hover: 40%;
   --aurora-opacity: .85;
+  --chart-bg: #f3faf680;
+  --chart-border: #0f1b2d1a;
+  --chart-ring: #e6f3ec;
+  --tip-bg: #0f1b2d;
+  --tip-text: #f5f7ff;
 }
 
 /* ---------- Base ---------- */
@@ -162,7 +172,7 @@ input::placeholder { color: var(--subtle); }
 .icon { width: 48px; height: 48px; }
 .icon svg { width: 27px; height: 27px; }
 .info { width: 34px; height: 34px; text-decoration: none; font-size: 20px; position: relative; z-index: 2; }
-.tile-copy { flex: 1; }
+.tile-copy { flex: none; }
 h3 { margin: 0 0 7px; font-size: clamp(19px, 2vw, 24px); letter-spacing: -.4px; }
 .tile-copy p { font-size: 14px; color: var(--tile-muted); }
 .launch {
@@ -173,6 +183,44 @@ h3 { margin: 0 0 7px; font-size: clamp(19px, 2vw, 24px); letter-spacing: -.4px; 
 }
 .launch:hover { background: var(--launch-hover); }
 .launch:after { content: ''; position: absolute; inset: 0; border-radius: 20px; }
+
+/* ---------- Tile charts ---------- */
+.tile { --ca: var(--ca-d); --cb: var(--cb-d); }
+:root[data-theme='light'] .tile { --ca: var(--ca-l); --cb: var(--cb-l); }
+.chart {
+  position: relative; z-index: 2; margin: 0; padding: 10px 12px 8px;
+  flex: 1; display: flex; flex-direction: column; justify-content: center;
+  border-radius: 12px; background: var(--chart-bg); border: 1px solid var(--chart-border);
+}
+.chart figcaption { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; }
+.chart-title { font-size: 12px; font-weight: 650; color: var(--tile-text); }
+.chart-badge {
+  flex: none; font-size: 10px; font-weight: 600; letter-spacing: .3px; padding: 2px 7px;
+  border-radius: 999px; border: 1px solid var(--chip-border); color: var(--tile-muted); cursor: help;
+}
+.chart-badge.is-sample { border-style: dashed; }
+.chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.chart .grid { stroke: var(--tile-text); stroke-opacity: .12; stroke-width: 1; }
+.chart .tick { fill: var(--tile-muted); font-size: 9px; }
+.chart .row-label { font-size: 10px; }
+.chart .val { fill: var(--tile-text); font-size: 10px; font-weight: 700; }
+.chart .mark.s-a, .chart .dot.s-a, .chart .sw.s-a { fill: var(--ca); background: var(--ca); }
+.chart .mark.s-b, .chart .dot.s-b, .chart .sw.s-b { fill: var(--cb); background: var(--cb); }
+.chart .line { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.chart .line.s-a { stroke: var(--ca); }
+.chart .dot { stroke: var(--chart-ring); stroke-width: 2; }
+.chart .stop-a { stop-color: var(--ca); }
+.chart .track { fill: var(--tile-text); fill-opacity: .08; }
+.chart .hit { fill: var(--tile-text); fill-opacity: 0; }
+.chart .hit.is-hover { fill-opacity: .07; }
+.chart-legend { display: flex; gap: 14px; margin: 4px 0 0; padding: 0; list-style: none; font-size: 11px; color: var(--tile-muted); }
+.chart-legend li { display: flex; align-items: center; gap: 6px; }
+.chart-legend .sw { width: 10px; height: 10px; border-radius: 3px; }
+.chart-tip {
+  position: fixed; left: 0; top: 0; z-index: 50; pointer-events: none; max-width: 280px;
+  padding: 7px 10px; border-radius: 8px; font-size: 12px; line-height: 1.4;
+  background: var(--tip-bg); color: var(--tip-text); box-shadow: 0 6px 20px #0005;
+}
 
 a:focus-visible, button:focus-visible, .search:focus-within { outline: 2px solid var(--focus); outline-offset: 4px; }
 

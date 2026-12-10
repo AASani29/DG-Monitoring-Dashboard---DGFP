@@ -9,7 +9,7 @@
 <link rel="icon" type="image/png" href="/dgfp-logo.png">
 <script>
 // Apply the saved (or system) theme before first paint to avoid a flash.
-(function(){var t;try{t=localStorage.getItem('dgfp-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=t;document.querySelector('meta[name=theme-color]').content=t==='light'?'#cfe6da':'#050812'})();
+(function(){var t;try{t=localStorage.getItem('dgfp-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=t;document.querySelector('meta[name=theme-color]').content=t==='light'?'#c4cbdb':'#050812'})();
 </script>
 <link rel="stylesheet" href="/src/style.css">
 </head>
@@ -22,10 +22,9 @@
 <input id="search" type="search" placeholder="Search systems…" aria-label="Search digital systems" tabindex="-1" autocomplete="off">
 <button type="button" class="search-toggle" aria-label="Open search" aria-expanded="false" aria-controls="search" title="Search (/)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
 </div>
-<button id="fullscreen" type="button" aria-label="Enter fullscreen">⛶ <span>Fullscreen</span></button>
-<button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to light theme" title="Switch to light theme">
-<svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
-<svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+<button id="fullscreen" class="btn" type="button" aria-label="Enter fullscreen"><svg class="fs-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="c tl" d="M4 9V4h5"/><path class="c tr" d="M15 4h5v5"/><path class="c br" d="M20 15v5h-5"/><path class="c bl" d="M9 20H4v-5"/></svg><span>Fullscreen</span></button>
+<button id="theme-toggle" class="btn theme-toggle" type="button" aria-label="Switch to light theme" title="Switch to light theme">
+<svg class="sunmoon" viewBox="0 0 24 24" aria-hidden="true"><mask id="sunmoon-mask"><rect width="24" height="24" fill="#fff"/><circle class="sunmoon-bite" cx="18" cy="6" r="7" fill="#000"/></mask><circle class="sunmoon-core" cx="12" cy="12" r="9" fill="currentColor" mask="url(#sunmoon-mask)"/><g class="sunmoon-rays" fill="currentColor"><circle cx="21.00" cy="12.00" r="1.5"/><circle cx="18.36" cy="18.36" r="1.5"/><circle cx="12.00" cy="21.00" r="1.5"/><circle cx="5.64" cy="18.36" r="1.5"/><circle cx="3.00" cy="12.00" r="1.5"/><circle cx="5.64" cy="5.64" r="1.5"/><circle cx="12.00" cy="3.00" r="1.5"/><circle cx="18.36" cy="5.64" r="1.5"/></g></svg>
 </button>
 </div>
 </header>
